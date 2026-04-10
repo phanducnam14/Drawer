@@ -29,5 +29,55 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+*.zip
+
+# Java
+*.class
+*.log
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+*.ctxt
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
 .vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.eslintcache
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Build outputs
+backend/target/
+frontend/dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
