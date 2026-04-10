@@ -1,103 +1,254 @@
-Bạn là một Senior Software Architect và Full Stack Developer.
+# Drawer - Social Network
 
-Hãy thiết kế và sinh code cho dự án mạng xã hội tên **Drawer**, chia thành **2 phần riêng biệt: Backend và Frontend**.
+Mạng xã hội Drawer sử dụng **Multi-Module Maven** để quản lý cả Backend và Frontend.
 
-Công nghệ chính:
+## 📁 Cấu trúc dự án
 
-## Backend
-
-* Java 17
-* Spring Boot
-* Spring Web
-* Spring Data MongoDB
-* Spring Security + JWT
-* MongoDB
-* Maven
-* RESTful API
-* Clean Architecture / layered architecture
-
-## Frontend
-
-* ReactJS
-* Vite
-* JavaScript hoặc TypeScript
-* Tailwind CSS
-* Axios
-* React Router
-* Context API hoặc Redux Toolkit
-* Giao diện hiện đại, responsive, giống phong cách mạng xã hội
-
----
-
-# 1. Tổng quan dự án
-
-Xây dựng mạng xã hội tên **Drawer**, nơi người dùng có thể:
-
-* đăng ký, đăng nhập, đăng xuất
-* cập nhật hồ sơ cá nhân
-* đăng bài viết
-* sửa / xóa bài viết của mình
-* like / unlike bài viết
-* bình luận bài viết
-* follow / unfollow người dùng
-* xem news feed
-* tìm kiếm user và bài viết
-* upload avatar và ảnh bài viết
-* có phân quyền USER / ADMIN
+```
+Drawer/
+├── pom.xml                     # Parent POM
+├── backend/                    # Module Backend (Spring Boot)
+│   ├── src/
+│   ├── pom.xml
+│   └── mvnw / mvnw.cmd
+│
+├── frontend/                   # Module Frontend (React + Vite)
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── pom.xml
+│   └── dist/
+│
+├── .gitignore
+├── README.md                   # (File này)
+├── run.bat
+└── run.sh
+```
 
 ---
 
-# 2. PHẦN BACKEND
+## 🚀 Chạy dự án
 
-## 2.1. Yêu cầu Backend
+### Backend
 
-Hãy xây dựng hệ thống REST API cho Drawer với các module:
+```bash
+cd backend
+mvn spring-boot:run
+```
 
-### Authentication
+**Server chạy tại:** `http://localhost:8080`
 
-* đăng ký
-* đăng nhập
-* JWT access token
-* BCrypt password
-* xác thực và phân quyền bằng Spring Security
+### Frontend
 
-### User Profile
+```bash
+cd frontend
+mvn exec:exec
+```
 
-Thông tin user gồm:
+**Dev server chạy tại:** `http://localhost:3000`
 
-* id
-* username
-* email
-* password
-* fullName
-* bio
-* avatarUrl
-* followersCount
-* followingCount
-* roles
-* createdAt
-* updatedAt
-* accountLocked
+> Chạy 2 terminal khác nhau để chạy backend và frontend cùng lúc.
 
-API:
+---
 
-* lấy profile của tôi
-* cập nhật profile
-* xem profile user khác
-* follow / unfollow user khác
+## 🛠️ Công nghệ
+
+### Backend
+- **Java 17**
+- **Spring Boot 4.0.5**
+- **Spring Web**
+- **Spring Data MongoDB**
+- **Spring Security + JWT**
+- **MongoDB**
+- **Maven**
+
+### Frontend
+- **React 18**
+- **Vite 5**
+- **Tailwind CSS**
+- **Axios**
+- **React Router**
+- **Context API**
+
+---
+
+## 📝 Build
+
+### Build toàn bộ project
+```bash
+mvn clean install
+```
+
+### Build riêng backend
+```bash
+cd backend
+mvn clean install
+```
+
+### Build riêng frontend
+```bash
+cd frontend
+mvn clean package
+```
+
+---
+
+## 📚 Backend - Spring Boot API
+
+### Yêu cầu
+- Java 17+
+- Maven 3.8+
+
+### Cấu trúc
+```
+src/
+├── main/
+│   ├── java/com/example/drawer/
+│   │   ├── controller/        # REST controllers
+│   │   ├── service/           # Business logic
+│   │   ├── repository/        # Data access
+│   │   ├── model/             # Entities/DTOs
+│   │   ├── security/          # JWT, authentication
+│   │   ├── config/            # Spring configuration
+│   │   └── DrawerApplication.java
+│   └── resources/
+│       └── application.properties
+└── test/java/...
+```
+
+### API Modules
+- **Authentication**: Đăng ký, đăng nhập, JWT, BCrypt
+- **User Profile**: Lấy profile, cập nhật, follow/unfollow
+- **Post**: Tạo, sửa, xóa, like/unlike, bình luận
+- **Search**: Tìm user, tìm bài viết
+- **Admin**: Quản lý, phân quyền
+
+---
+
+## 📚 Frontend - React + Vite
+
+### Yêu cầu
+- Node.js 18+
+- npm 9+
+
+### Cấu trúc
+```
+src/
+├── components/                # Reusable components
+│   ├── Auth/
+│   ├── Feed/
+│   ├── Profile/
+│   ├── Post/
+│   └── Common/
+├── pages/                     # Page components
+│   ├── LoginPage.jsx
+│   ├── HomePage.jsx
+│   ├── ProfilePage.jsx
+│   └── ...
+├── services/                  # API services
+│   └── api.js                # Axios instance
+├── context/                   # Context API
+│   └── AuthContext.jsx
+├── App.jsx
+├── main.jsx
+└── index.css
+
+public/                        # Static files
+dist/                         # Build output
+```
+
+### Development
+```bash
+cd frontend
+npm install
+npm run dev          # Dev server with hot reload
+npm run build        # Build production
+```
+
+---
+
+## 📱 Features
+
+### User
+- ✅ Đăng ký, đăng nhập, đăng xuất
+- ✅ Cập nhật hồ sơ (avatar, bio, fullName)
+- ✅ Xem profile người dùng khác
+- ✅ Follow / Unfollow
 
 ### Post
+- ✅ Tạo bài viết (text + ảnh)
+- ✅ Sửa / Xóa bài viết của mình
+- ✅ Like / Unlike
+- ✅ Bình luận
+- ✅ Privacy: PUBLIC / FOLLOWERS_ONLY / PRIVATE
 
-Thông tin bài viết:
+### Feed
+- ✅ Xem news feed
+- ✅ Bài từ những người đang follow
+- ✅ Sắp xếp mới nhất trước
+- ✅ Phân trang
 
-* id
-* authorId
-* content
-* imageUrls
-* hashtags
-* likeCount
-* commentCount
-* privacy: PUBLIC / FOLLOWERS_ONLY / PRIVATE
+### Search
+- ✅ Tìm user theo username/fullName
+- ✅ Tìm bài viết theo hashtag/keyword
+
+### Admin
+- ✅ Phân quyền USER / ADMIN
+- ✅ Xóa bài viết vi phạm
+- ✅ Xóa comment vi phạm
+- ✅ Khóa / Mở khóa user
+
+---
+
+## 🔧 Tiện ích
+
+### run.bat (Windows)
+```bash
+./run.bat
+```
+Menu chọn chạy backend/frontend/cả 2
+
+### run.sh (Linux/Mac)
+```bash
+./run.sh
+```
+Menu chọn chạy backend/frontend/cả 2
+
+---
+
+## 📖 API Base URL
+
+- **Development**: `http://localhost:8080/api`
+- **Production**: Sẽ cập nhật
+
+---
+
+## 🎯 Hướng phát triển
+
+### Phase 1 (Hiện tại)
+- ✅ Setup project structure
+- ✅ Maven multi-module
+- [ ] Tạo Backend API core
+- [ ] Tạo Frontend UI core
+
+### Phase 2
+- [ ] Real-time chat (WebSocket)
+- [ ] Notification system
+- [ ] Story feature
+- [ ] Post report/moderation
+
+### Phase 3
+- [ ] Redis cache
+- [ ] Elasticsearch
+- [ ] Docker
+- [ ] CI/CD pipeline
+
+---
+
+## 📄 License
+
+MIT
 * createdAt
 * updatedAt
 
