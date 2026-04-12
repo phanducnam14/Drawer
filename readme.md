@@ -34,6 +34,7 @@ Drawer/
 
 ```bash
 cd backend
+mvn clean install
 mvn spring-boot:run
 ```
 
@@ -43,7 +44,8 @@ mvn spring-boot:run
 
 ```bash
 cd frontend
-mvn exec:exec
+npm install
+npm run dev
 ```
 
 **Dev server chạy tại:** `http://localhost:3000`

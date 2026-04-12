@@ -1,21 +1,31 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import './index.css'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
+import authAPI from './services/authService'
+
+function ProtectedRoute({ children }) {
+  const user = authAPI.getCurrentUser();
+  return user ? children : <Navigate to="/login" />
+}
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gray-100">
-        <nav className="bg-white shadow">
-          <div className="max-w-7xl mx-auto px-4">
-            <h1 className="text-2xl font-bold text-blue-600">Drawer</h1>
-          </div>
-        </nav>
-        <main className="max-w-7xl mx-auto py-8">
-          <Routes>
-            {/* Routes sẽ được thêm vào sau */}
-          </Routes>
-        </main>
-      </div>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/" element={<Navigate to="/dashboard" />} />
+      </Routes>
     </Router>
   )
 }
